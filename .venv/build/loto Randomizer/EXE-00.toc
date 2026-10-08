@@ -118,7 +118,7 @@
  [],
  False,
  False,
- 1791483059,
+ 1791485096,
  [('run.exe',
    'C:\\Users\\mi13scusi\\PycharmProjects\\lotoRandomizer\\.venv\\Lib\\site-packages\\PyInstaller\\bootloader\\Windows-64bit-intel\\run.exe',
    'EXECUTABLE')],
