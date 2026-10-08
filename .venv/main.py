@@ -3,7 +3,7 @@
 ║     Программа генерации случайных чисел    ║
 ╚════════════════════════════════════════════╝
 
-Версия:     0.4.1
+Версия:     0.4.2
 Автор:      Дмитрий Подольский
 Дата:       2026-09-15
 Лицензия:   MIT
@@ -26,6 +26,8 @@ import os
 from datetime import datetime
 # from playsound3 import playsound
 from colorama import Fore, Back, Style, init
+
+os.system("title loto Randomizer — генератор случайных чисел")
 
 Повтор_программы = 'y'
 while (Повтор_программы == 'y'):
