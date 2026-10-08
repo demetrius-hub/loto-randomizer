@@ -3,7 +3,7 @@
 ║     Программа генерации случайных чисел    ║
 ╚════════════════════════════════════════════╝
 
-Версия:     0.3.9
+Версия:     0.4.1
 Автор:      Дмитрий Подольский
 Дата:       2026-09-15
 Лицензия:   MIT
@@ -24,7 +24,7 @@ from pathlib import Path
 import secrets
 import os
 from datetime import datetime
-from playsound3 import playsound
+# from playsound3 import playsound
 from colorama import Fore, Back, Style, init
 
 Повтор_программы = 'y'
@@ -79,7 +79,7 @@ while (Повтор_программы == 'y'):
         print(время_тиража)
     while True:
         try:
-            максимальный_промежуток = int(input("Максимальное время для генерации (в минутах): ")) * 60
+            максимальный_промежуток = int(input(Fore.WHITE + "Максимальное время для генерации (в минутах): ")) * 60
             if (максимальный_промежуток < 0):
                 print(Fore.RED + "Ошибка! Число должно быть не меньше 0")
                 continue
@@ -119,12 +119,12 @@ while (Повтор_программы == 'y'):
                     второстипенный_счётчик = -1
                 второстипенный_счётчик += 1
 
-        playsound('resources/sounds/key.mp3')
+        # playsound('resources/sounds/key.mp3')
         print(накопитель_чисел[счётчик], end=" ")
         счётчик += 1
     print()
 
-    playsound("resources/sounds/finish.mp3")
+    # playsound("resources/sounds/finish.mp3")
 
     накопитель_чисел.sort()
     documents = Path.home() / "Documents"
