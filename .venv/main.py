@@ -3,7 +3,7 @@
 ║     Программа генерации случайных чисел    ║
 ╚════════════════════════════════════════════╝
 
-Версия:     0.4.3
+Версия:     0.4.8
 Автор:      Дмитрий Подольский
 Дата:       2026-09-15
 Лицензия:   MIT
@@ -69,7 +69,7 @@ while (repeat_program == 'y'):
         value1 = secrets.randbelow(23)
         value2 = int.from_bytes(os.urandom(8), 'big') % 23
         value3 = random.SystemRandom().randint(8 - 1, 23 - 1)
-        часы = (value1 ^ value2 ^ value3) % (23 - 8) + 8
+        hours = (value1 ^ value2 ^ value3) % (23 - 8) + 8
 
         value1 = secrets.randbelow(59)
         value2 = int.from_bytes(os.urandom(1), 'big') % 59
@@ -77,7 +77,7 @@ while (repeat_program == 'y'):
         minutes = (value1 ^ value2 ^ value3) % 59 + 1
 
         print(Fore.GREEN + "\n Приблизительное время тиража:")
-        circulation_time = f"{часы:02d}:{minutes:02d}"
+        circulation_time = f"{hours:02d}:{minutes:02d}"
         print(" " + circulation_time)
     while True:
         try:
@@ -92,7 +92,7 @@ while (repeat_program == 'y'):
     print(Fore.GREEN + "\n Результат:")
     counter = 0
     number_accumulator = []
-    часы = 0
+    hours = 0
     while counter < quantity_of_numbers:
         if maximum_interval > 0:
             one_interval = int(maximum_interval / quantity_of_numbers)
@@ -131,13 +131,13 @@ while (repeat_program == 'y'):
     number_accumulator.sort()
     documents = Path.home() / "Documents"
     file_path = documents / "Сгенерированные числа.txt"
-    текущая_дата = datetime.now()
+    current_date = datetime.now()
     with open(file_path, 'a', encoding='utf-8') as f:
-        f.write('Дата: ' + текущая_дата.strftime("%d.%m.%Y | %H:%M:%S"))
+        f.write('Дата: ' + current_date.strftime("%d.%m.%Y | %H:%M:%S"))
         f.write("\n---------------------------")
         f.write('\nРезультат: ')
-        for элемент in number_accumulator:
-            f.write(str(элемент) + " ")
+        for element in number_accumulator:
+            f.write(str(element) + " ")
         if circulation_time_generation == 'y':
             f.write("\n---------------------------")
             f.write("\nПриблизительное время тиража — " + circulation_time)
